@@ -1,0 +1,59 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Ecommerce.Web.SiteMaster" %>
+<%@ Register Src="~/Controls/MiniCart.ascx" TagPrefix="uc" TagName="MiniCart" %>
+<%@ Register Src="~/Controls/Sidebar.ascx" TagPrefix="uc" TagName="Sidebar" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legacy Store</title>
+    <link href="<%= ResolveUrl("~/Content/bootstrap.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <asp:HyperLink runat="server" NavigateUrl="~/" CssClass="navbar-brand">&#128722; Legacy Store</asp:HyperLink>
+                </div>
+                <div class="navbar-right" style="padding:8px;">
+                    <asp:Panel ID="pnlAuthenticated" runat="server" Visible="false" CssClass="navbar-inline">
+                        <span style="color:#ccc;margin-right:8px;">Hi, <asp:Literal ID="litUser" runat="server" /></span>
+                        <asp:HyperLink runat="server" NavigateUrl="~/Account/Orders.aspx" CssClass="btn btn-default navbar-btn">My Orders</asp:HyperLink>
+                        <asp:LinkButton ID="lnkLogOff" runat="server" CssClass="btn btn-link navbar-btn" OnClick="LogOff_Click" CausesValidation="false">Log off</asp:LinkButton>
+                    </asp:Panel>
+                    <asp:Panel ID="pnlAnonymous" runat="server" CssClass="navbar-inline">
+                        <asp:HyperLink runat="server" NavigateUrl="~/Account/Login.aspx" CssClass="btn btn-default navbar-btn">Login</asp:HyperLink>
+                        <asp:HyperLink runat="server" NavigateUrl="~/Account/Register.aspx" CssClass="btn btn-default navbar-btn">Register</asp:HyperLink>
+                    </asp:Panel>
+                    <asp:UpdatePanel ID="upMiniCart" runat="server" UpdateMode="Always" RenderMode="Inline">
+                        <ContentTemplate>
+                            <span id="mini-cart-container"><uc:MiniCart ID="miniCart" runat="server" /></span>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                </div>
+            </div>
+        </div>
+        <div class="container body-content">
+            <div class="row">
+                <div class="col-md-3">
+                    <uc:Sidebar ID="sidebar" runat="server" />
+                </div>
+                <div class="col-md-9">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </div>
+            </div>
+            <hr />
+            <footer>
+                <p>&copy; <%= DateTime.Now.Year %> - Legacy eCommerce (.NET 4.7 Web Forms)</p>
+            </footer>
+        </div>
+        <script src="<%= ResolveUrl("~/Scripts/jquery-3.4.1.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/bootstrap.js") %>"></script>
+        <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+    </form>
+</body>
+</html>

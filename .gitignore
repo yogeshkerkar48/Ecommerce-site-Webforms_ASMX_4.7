@@ -1,0 +1,56 @@
+# ---------------------------------------------
+# .gitignore for the LegacyEcommerce (.NET 4.7 Web Forms) solution
+# ---------------------------------------------
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.pdb
+*.exe
+
+# Visual Studio / Rider working files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# NuGet packages (restored from packages.config; no need to commit them)
+packages/
+*.nupkg
+
+# EF Database-First codegen artifacts (the local Data layer was removed with
+# the ASMX migration; kept ignored in case it is ever revived)
+*.edmx.diagram
+
+# ASP.NET / IIS Express
+[Pp]ublish/
+PublishProfiles/
+*.publishsettings
+App_Data/
+*.ldf
+*.mdf
+
+# Logs & temp
+*.log
+*.tmp
+_ReSharper*/
+*.cache
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Documentation (kept locally, not tracked)
+docs/
+
+# AGENTS.md working notes for AI coding agents (local only, not tracked)
+AGENTS.md
+
+# Reference documents (kept locally, not tracked)
+*.pdf
